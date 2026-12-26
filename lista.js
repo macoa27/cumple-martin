@@ -6,11 +6,26 @@ const personas=l=>l.reduce((s,f)=>s+1+f.otros.length,0);
 const conAcomp=f=>f.nombre+(f.otros.length?` + ${f.otros.length}`:'');
 const hora=f=>f.llegada==='22:00'?'22:00 hs. o más tarde':f.llegada+' hs.';
 function linea(padre,texto){const p=document.createElement('p');p.textContent=texto;padre.append(p)}
+const cuantos=(n,uno,varios)=>`${n} ${n===1?uno:varios}`;
+const quien=f=>f.nombre+(f.otros.length?`, grupo de ${f.otros.length+1}`:'');
+function agrupar(l,clave){const m=new Map();l.forEach(f=>{const k=clave(f);m.set(k,[...(m.get(k)||[]),f])});return [...m]}
+const COMUNES=['Celíaco (sin TACC)','Vegetariano','Vegano','Sin lactosa'];
+const tituloComida=(t,l)=>COMUNES.includes(t)?`${t}: ${l.length}`:`Otro: «${t}»`;
+const porComida=van=>agrupar(van.filter(f=>f.comida),f=>f.comida).sort((a,b)=>b[1].length-a[1].length);
+const porHora=van=>agrupar([...van].sort((a,b)=>a.llegada.localeCompare(b.llegada)),hora);
+function renglones(id,l,vacio){
+  const ul=$(id);ul.textContent='';
+  if(!l.length){const li=document.createElement('li');li.textContent=vacio;ul.append(li)}
+  l.forEach(([t,d])=>{const li=document.createElement('li'),s=document.createElement('strong');s.textContent=t;li.append(s);linea(li,d);ul.append(li)});
+}
 function pintar(){
   const van=filas.filter(f=>f.asiste),no=filas.filter(f=>!f.asiste),total=personas(van);
   const veces={};filas.forEach(f=>[f.nombre,...f.otros].forEach(x=>{const n=normal(x);veces[n]=(veces[n]||0)+1}));
-  $('total').textContent=total;
-  $('detalle').textContent=`${total===1?'persona confirmada':'personas confirmadas'}, contando acompañantes. ${no.length} ${no.length===1?'avisó':'avisaron'} que no.`;
+  const esp=van.filter(f=>f.comida);
+  $('total').textContent=total;$('totalNo').textContent=no.length;$('totalEsp').textContent=esp.length;
+  $('detalle').textContent=`${cuantos(filas.length,'respuesta','respuestas')} en total. «Vienen» cuenta también a los acompañantes. Un pedido especial es de una persona o de un grupo.`;
+  renglones('especiales',porComida(van).map(([t,l])=>[tituloComida(t,l),l.map(quien).join('; ')]),'Nadie pidió nada especial por ahora.');
+  renglones('horarios',porHora(van).map(([h,l])=>[`${h}: ${cuantos(personas(l),'persona','personas')}`,l.map(conAcomp).join(', ')]),'Todavía no hay horarios.');
   [['si',van,'Todavía no confirmó nadie. Compartí el link de la invitación.'],['no',no,'Nadie avisó que no por ahora.']].forEach(([id,l,vacio])=>{
     const ul=$(id);ul.textContent='';
     if(!l.length){const li=document.createElement('li');li.textContent=vacio;ul.append(li)}
@@ -37,8 +52,11 @@ async function cargar(){
 }
 $('actualizar').onclick=cargar;
 $('copiar').onclick=async()=>{
-  const van=filas.filter(f=>f.asiste),com=van.filter(f=>f.comida).map(f=>`- ${f.nombre}: ${f.comida}`);
-  const txt=`Cumple de Martín, domingo 27/12, 20 hs.\nConfirmados: ${personas(van)}\n`+van.map(f=>'- '+[f.nombre,...f.otros].join(', ')+(f.llegada!=='20:00'?`, llega ${hora(f)}`:'')).join('\n')+(com.length?`\n\nComida:\n${com.join('\n')}`:'');
+  const van=filas.filter(f=>f.asiste),com=porComida(van),hs=porHora(van);
+  const txt=[`Cumple de Martín, domingo 27/12, 20 hs.`,`Total: ${cuantos(personas(van),'persona','personas')}`,'',
+    'Pedidos especiales:',...(com.length?com.map(([t,l])=>`- ${tituloComida(t,l)} (${l.map(quien).join('; ')})`):['- Ninguno']),'',
+    'Horarios de llegada:',...hs.map(([h,l])=>`- ${h}: ${cuantos(personas(l),'persona','personas')}`),'',
+    'Vienen:',...van.map(f=>'- '+[f.nombre,...f.otros].join(', '))].join('\n');
   try{await navigator.clipboard.writeText(txt);$('copiar').textContent='Resumen copiado'}catch(e){$('copiar').textContent='No se pudo copiar'}
   setTimeout(()=>$('copiar').textContent='Copiar resumen',2500);
 };

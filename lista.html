@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body class="hoja-lista">
 <header class="heroe"><h1>¿Quiénes vienen?</h1></header>
@@ -15,14 +15,20 @@
   <p id="estado" role="status">Cargando la lista…</p>
   <button class="enlace" id="actualizar">Actualizar</button>
   <div id="todo" hidden>
-    <p class="total" id="total"></p>
+    <dl class="totales">
+      <div><dt>Vienen</dt><dd id="total"></dd></div>
+      <div><dt>No vienen</dt><dd id="totalNo"></dd></div>
+      <div><dt>Pedidos especiales</dt><dd id="totalEsp"></dd></div>
+    </dl>
     <p class="detalle" id="detalle"></p>
     <button class="enlace" id="copiar">Copiar resumen</button>
+    <h2>Pedidos especiales de comida</h2><ul id="especiales"></ul>
+    <h2>Horarios de llegada</h2><ul id="horarios"></ul>
     <h2>Vienen</h2><ul id="si"></ul>
     <h2>No vienen</h2><ul id="no"></ul>
   </div>
 </main>
 <script src="api.js"></script>
-<script src="lista.js?v=3"></script>
+<script src="lista.js?v=6"></script>
 </body>
 </html>
