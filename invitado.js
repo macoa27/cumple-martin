@@ -57,7 +57,7 @@ function mostrarListo(foco){
   $('listoTitulo').textContent=r.asiste?'Nos vemos el domingo':'Gracias por avisar';
   $('listoTexto').textContent=r.asiste?(r.otros.length?`Ya los anotamos a los ${r.otros.length+1}.`:'Ya quedaste en la lista.'):'Si al final podés venir, cambiá tu respuesta acá.';
   $('resumen').textContent='';dato('Nombre',r.nombre);
-  if(r.asiste){dato('Con',r.otros.join(', '));dato('Llegada',r.llegada==='22:00'?'22:00 h o más tarde':r.llegada+' h');dato('Comida',textoComida(r))}
+  if(r.asiste){dato('Con',r.otros.join(', '));dato('Llegada',r.llegada==='22:00'?'22:00 hs. o más tarde':r.llegada+' hs.');dato('Comida',textoComida(r))}
   dato('Mensaje',r.mensaje);
   $('agenda').hidden=!r.asiste;
   if(foco){$('listo').focus({preventScroll:true});$('escena').scrollIntoView({behavior:calmo?'auto':'smooth'})}

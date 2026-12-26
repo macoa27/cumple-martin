@@ -4,7 +4,7 @@ try{if(clave)localStorage.setItem('cumple-clave',clave);else clave=localStorage.
 const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const personas=l=>l.reduce((s,f)=>s+1+f.otros.length,0);
 const conAcomp=f=>f.nombre+(f.otros.length?` + ${f.otros.length}`:'');
-const hora=f=>f.llegada==='22:00'?'22:00 h o más tarde':f.llegada+' h';
+const hora=f=>f.llegada==='22:00'?'22:00 hs. o más tarde':f.llegada+' hs.';
 function linea(padre,texto){const p=document.createElement('p');p.textContent=texto;padre.append(p)}
 function pintar(){
   const van=filas.filter(f=>f.asiste),no=filas.filter(f=>!f.asiste),total=personas(van);
@@ -32,13 +32,13 @@ async function cargar(){
   if(!clave){$('estado').textContent='Abrí esta página con el link privado completo.';return}
   try{
     filas=await llamar('ver_lista',{p_clave:clave});pintar();$('todo').hidden=false;
-    $('estado').textContent='Actualizada a las '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+'.';
+    $('estado').textContent='Actualizada a las '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+' hs.';
   }catch(e){$('estado').textContent=e.message==='clave incorrecta'?'Este link no es válido. Revisá que esté completo.':'No se pudo cargar la lista. Revisá la conexión y tocá Actualizar.'}
 }
 $('actualizar').onclick=cargar;
 $('copiar').onclick=async()=>{
   const van=filas.filter(f=>f.asiste),com=van.filter(f=>f.comida).map(f=>`- ${f.nombre}: ${f.comida}`);
-  const txt=`Cumple de Martín, domingo 27/12, 20 h\nConfirmados: ${personas(van)}\n`+van.map(f=>'- '+[f.nombre,...f.otros].join(', ')+(f.llegada!=='20:00'?`, llega ${hora(f)}`:'')).join('\n')+(com.length?`\n\nComida:\n${com.join('\n')}`:'');
+  const txt=`Cumple de Martín, domingo 27/12, 20 hs.\nConfirmados: ${personas(van)}\n`+van.map(f=>'- '+[f.nombre,...f.otros].join(', ')+(f.llegada!=='20:00'?`, llega ${hora(f)}`:'')).join('\n')+(com.length?`\n\nComida:\n${com.join('\n')}`:'');
   try{await navigator.clipboard.writeText(txt);$('copiar').textContent='Resumen copiado'}catch(e){$('copiar').textContent='No se pudo copiar'}
   setTimeout(()=>$('copiar').textContent='Copiar resumen',2500);
 };
