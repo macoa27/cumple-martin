@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista del cumple de Martín</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="heroe"><h1>¿Quiénes vienen?</h1></header>
+<main class="lista">
+  <p id="estado" role="status">Cargando la lista…</p>
+  <button class="enlace" id="actualizar">Actualizar</button>
+  <div id="todo" hidden>
+    <p class="total" id="total"></p>
+    <p class="detalle" id="detalle"></p>
+    <button class="enlace" id="copiar">Copiar resumen</button>
+    <h2>Vienen</h2><ul id="si"></ul>
+    <h2>No vienen</h2><ul id="no"></ul>
+  </div>
+</main>
+<script src="api.js"></script>
+<script src="lista.js"></script>
+</body>
+</html>

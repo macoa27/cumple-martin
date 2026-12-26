@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumple de Martín: ¿venís?</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Domingo 27 de diciembre, 20 h, en Troppo Pizzeria Napolitana. Confirmá hasta el sábado 26 a las 20 hs.">
+<meta property="og:title" content="Cumple de Martín: ¿venís?">
+<meta property="og:description" content="Domingo 27 de diciembre, 20 h, en Troppo Pizzeria Napolitana. Confirmá hasta el sábado 26 a las 20 hs.">
+<meta property="og:image" content="https://macoa27.github.io/cumple-martin/tapa.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="heroe">
+    <h1>Cumple de Martín</h1>
+    <p class="saludo">Nos juntamos a comer pizza y brindar.</p>
+    <p class="cuando">Domingo 27 de diciembre, 20 h</p>
+    <p class="donde">Troppo Pizzeria Napolitana<br>Belgrano 3426, Santa Fe</p>
+    <a class="enlace" href="https://maps.google.com/maps?cid=97348721491801399" target="_blank" rel="noopener">Cómo llegar</a>
+  <div id="escena">
+    <svg id="pizza" viewBox="0 0 400 196" role="img" aria-label="Pizza de cumpleaños entre dos botellas de champagne">
+      <g transform="translate(26 0)"><path d="M-5 24h10l1 9H-6z" fill="#D9A765"/><path d="M-8 18q0-6 8-6t8 6-3 7H-5q-3-1-3-7z" fill="#D9A765"/><path d="M-8 60C-8 88-22 96-22 124V181q0 7 7 7H15q7 0 7-7V124C22 96 8 88 8 60z" fill="#151515"/><path d="M-7 33H7L10 78q-10 7-20 0z" fill="#D8A93A"/><path d="M-8.300 46h16.600" stroke="#A67A1C" stroke-width="2"/><path d="M-22 132h44v30h-44z" fill="#C8102E"/></g><g transform="translate(374 0)"><path d="M-5 24h10l1 9H-6z" fill="#D9A765"/><path d="M-8 18q0-6 8-6t8 6-3 7H-5q-3-1-3-7z" fill="#D9A765"/><path d="M-8 60C-8 88-22 96-22 124V181q0 7 7 7H15q7 0 7-7V124C22 96 8 88 8 60z" fill="#151515"/><path d="M-7 33H7L10 78q-10 7-20 0z" fill="#D8A93A"/><path d="M-8.300 46h16.600" stroke="#A67A1C" stroke-width="2"/><path d="M-22 132h44v30h-44z" fill="#C8102E"/></g>
+      <g transform="translate(72.5 24) scale(.75)">
+        <path d="M10 158v12c0 31 72 54 160 54s160-23 160-54v-12z" fill="#C98A45"/>
+        <ellipse cx="170" cy="158" rx="160" ry="54" fill="#E9B36B"/>
+        <ellipse cx="170" cy="157" rx="139" ry="43" fill="#CF3F24"/>
+        <g fill="#FFF1CF"><ellipse cx="88" cy="146" rx="25" ry="8"/><ellipse cx="142" cy="130" rx="22" ry="7"/><ellipse cx="206" cy="134" rx="26" ry="8"/><ellipse cx="256" cy="152" rx="23" ry="7"/><ellipse cx="172" cy="158" rx="27" ry="8"/><ellipse cx="114" cy="176" rx="25" ry="8"/><ellipse cx="212" cy="180" rx="27" ry="8"/></g><g fill="#3F7A3A"><path transform="translate(116 157) rotate(-14)" d="M-13 0q13-10 26 0q-13 10-26 0z"/><path transform="translate(174 140) rotate(12)" d="M-13 0q13-10 26 0q-13 10-26 0z"/><path transform="translate(236 168) rotate(-10)" d="M-13 0q13-10 26 0q-13 10-26 0z"/><path transform="translate(160 184) rotate(8)" d="M-13 0q13-10 26 0q-13 10-26 0z"/></g>
+        <g id="velas"></g>
+      </g>
+    </svg>
+  </div>
+</header>
+<main>
+
+  <form id="form" novalidate>
+    <fieldset class="opciones">
+      <legend>¿Venís? <span class="plazo">Tenés tiempo de confirmar hasta hoy, sábado 26, a las 20 hs.</span></legend>
+      <label><input type="radio" name="asiste" value="si"><span>Voy</span></label>
+      <label><input type="radio" name="asiste" value="no"><span>No voy</span></label>
+    </fieldset>
+
+    <div id="resto" hidden>
+      <label class="campo" for="nombre">Nombre y apellido</label>
+      <input id="nombre" maxlength="60" autocomplete="name" autocapitalize="words" aria-describedby="errorNombre">
+      <p id="errorNombre" class="error" role="alert"></p>
+
+      <div id="soloSi">
+        <fieldset class="opciones chicas">
+          <legend>¿Con quién venís?</legend>
+          <label><input type="radio" name="grupo" value="solo" checked><span>Solo yo</span></label>
+          <label><input type="radio" name="grupo" value="grupo"><span>Con alguien más</span></label>
+        </fieldset>
+        <div id="acompanantes" hidden>
+          <div id="otros"></div>
+          <button type="button" id="sumar" class="enlace">Sumar otra persona</button>
+        </div>
+        <div class="stepper">
+          <label for="llegada">Llego a las</label>
+          <select id="llegada">
+            <option value="20:00" selected>20:00 h</option>
+            <option value="20:30">20:30 h</option>
+            <option value="21:00">21:00 h</option>
+            <option value="21:30">21:30 h</option>
+            <option value="22:00">22:00 h o más tarde</option>
+          </select>
+        </div>
+        <label class="campo" for="dieta">Restricciones de comida</label>
+        <select id="dieta" class="ancho">
+          <option value="" selected>Ninguna</option>
+          <option>Celíaco (sin TACC)</option>
+          <option>Vegetariano</option>
+          <option>Vegano</option>
+          <option>Sin lactosa</option>
+          <option value="otra">Otra, o más de una</option>
+        </select>
+        <div id="otra" hidden>
+          <label class="campo" for="comida">¿Cuál o cuáles?</label>
+          <input id="comida" maxlength="180" aria-describedby="errorComida">
+          <p id="errorComida" class="error" role="alert"></p>
+        </div>
+      </div>
+
+      <label class="campo" for="mensaje">Mensaje para Martín <small>Opcional</small></label>
+      <textarea id="mensaje" maxlength="300" rows="2"></textarea>
+
+      <p id="error" class="error" role="alert"></p>
+      <button id="enviar" class="principal">Confirmar que voy</button>
+      <button id="volver" class="enlace centrado" type="button" hidden>Volver sin cambiar</button>
+      <p class="ayuda centro">Tu respuesta la ve solo quien organiza.</p>
+    </div>
+  </form>
+
+  <section id="listo" hidden tabindex="-1">
+    <h2 id="listoTitulo"></h2>
+    <p id="listoTexto"></p>
+    <dl id="resumen"></dl>
+    <a id="agenda" class="principal secundario" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cumple%20de%20Mart%C3%ADn&amp;dates=20261227T230000Z/20261228T020000Z&amp;location=Troppo%20Pizzeria%20Napolitana%2C%20Belgrano%203426%2C%20Santa%20Fe">Agregar a Google Calendar</a>
+    <button id="cambiar" class="enlace centrado" type="button">Cambiar mi respuesta</button>
+  </section>
+</main>
+<script src="api.js"></script>
+<script src="invitado.js"></script>
+</body>
+</html>
