@@ -70,3 +70,30 @@ dd{margin:0;overflow-wrap:anywhere}
 .fila{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;min-height:44px}
 .fila label{font-weight:500}
 #sumar{margin-top:.35rem}
+@media (hover:hover){
+.opciones label:hover input:not(:checked)+span,.secundario:hover{background:#f1f1f1}
+.principal:not(.secundario):hover,.opciones input:checked:hover+span{background:#a90d26}
+.enlace:hover{text-decoration-thickness:2px}
+}
+.hoja-lista .heroe,.hoja-lista main{max-width:44rem}
+/* computadora: evento a la izquierda, formulario a la derecha */
+@media (min-width:900px){
+.hoja-invitado{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:linear-gradient(90deg,var(--rojo) 12px,var(--negro) 12px 24px,#fff 24px)}
+.hoja-invitado .heroe{margin:0;position:sticky;top:0;height:100vh;width:100%;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2rem clamp(2rem,5vw,5rem) 2rem calc(clamp(2rem,5vw,5rem) + 24px)}
+.hoja-invitado h1{font-size:clamp(3.4rem,5.4vw,5.25rem)}
+.hoja-invitado .saludo{font-size:1.375rem}
+.hoja-invitado .cuando{font-size:1.6rem;margin-top:1.5rem}
+.hoja-invitado .donde{font-size:1.25rem}
+.hoja-invitado #escena{width:100%;max-width:36rem;margin-top:2rem}
+.hoja-invitado #pizza{max-height:42vh}
+.hoja-invitado main{margin:0;width:100%;max-width:none;min-height:100vh;background:#f5f5f5;display:grid;align-content:center;justify-items:center;padding:3rem 2rem}
+.hoja-invitado main>*{width:100%;max-width:28rem}
+.hoja-invitado legend{font-size:2rem}
+.hoja-invitado .chicas legend{font-size:inherit}
+.hoja-invitado .opciones label span,.hoja-invitado .secundario{background:#fff}
+.hoja-invitado .opciones input:checked+span{background:var(--rojo)}
+.hoja-lista .heroe,.hoja-lista main{padding-left:2rem;padding-right:2rem}
+}
+@media (min-width:900px) and (hover:hover){
+.hoja-invitado .opciones label:hover input:not(:checked)+span,.hoja-invitado .secundario:hover{background:#e9e9e9}
+}

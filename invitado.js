@@ -3,6 +3,8 @@ const MAX=8;let otros=[],asiste=null; // otros: nombres de quienes vienen con el
 let guardado={};
 try{guardado=JSON.parse(localStorage.getItem('cumple-martin'))||{}}catch(e){}
 if(!guardado.token)guardado.token=crypto.randomUUID();
+// En computadora todo entra al lado del dibujo: alcanza con volver arriba
+function irA(id){const b=calmo?'auto':'smooth';if(matchMedia('(min-width:900px)').matches)scrollTo({top:0,behavior:b});else $(id).scrollIntoView({behavior:b})}
 function guardar(){try{localStorage.setItem('cumple-martin',JSON.stringify(guardado))}catch(e){}}
 
 // Lugares de las velitas sobre la pizza, del centro hacia afuera
@@ -60,9 +62,9 @@ function mostrarListo(foco){
   if(r.asiste){dato('Con',r.otros.join(', '));dato('Llegada',r.llegada==='22:00'?'22:00 hs. o más tarde':r.llegada+' hs.');dato('Comida',textoComida(r))}
   dato('Mensaje',r.mensaje);
   $('agenda').hidden=!r.asiste;
-  if(foco){$('listo').focus({preventScroll:true});$('escena').scrollIntoView({behavior:calmo?'auto':'smooth'})}
+  if(foco){$('listo').focus({preventScroll:true});irA('escena')}
 }
-$('cambiar').onclick=()=>{$('listo').hidden=true;$('form').hidden=false;$('volver').hidden=false;$('form').scrollIntoView({behavior:calmo?'auto':'smooth'})};
+$('cambiar').onclick=()=>{$('listo').hidden=true;$('form').hidden=false;$('volver').hidden=false;irA('form')};
 $('volver').onclick=()=>{llenar();$('errorNombre').textContent='';mostrarListo(true)};
 
 $('form').addEventListener('submit',async e=>{
