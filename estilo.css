@@ -102,7 +102,8 @@ dd{margin:0;overflow-wrap:anywhere}
 .totales div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:3px solid var(--negro);padding-top:.5rem}
 .totales dt{color:inherit;line-height:1.2}
 .totales dd{font-size:3.5rem;font-weight:500;line-height:1}
-.totales div:first-child{border-color:var(--rojo)}.totales div:first-child dd{color:var(--rojo)}
+/* quienes vienen, en verde */
+.totales div:first-child{border-color:#1B8A4B}.totales div:first-child dd,.asisten,#si strong{color:#177A42}
 /* cierre: tilde verde o cruz roja, junto al título */
 .cierre{display:flex;align-items:center;gap:1rem}
 .cierre h2{font-size:1.75rem}
