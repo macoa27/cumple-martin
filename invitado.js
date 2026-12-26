@@ -53,18 +53,31 @@ const textoComida=r=>r.dieta==='otra'?r.comida:r.dieta;
 function verOtra(){$('otra').hidden=$('dieta').value!=='otra'}
 $('dieta').onchange=()=>{verOtra();if($('dieta').value==='otra')$('comida').focus()};
 $('comida').oninput=()=>{$('errorComida').textContent='';$('comida').removeAttribute('aria-invalid')};
+// Se dibuja el tilde o la cruz; si viene, además saltan los corchos
+function festejar(){
+  const i=$('icono'),p=$('pizza'),va=guardado.respuesta.asiste;
+  i.classList.remove('anima');p.classList.remove('brindis');i.getBoundingClientRect();
+  i.classList.add('anima');if(va)p.classList.add('brindis');
+}
+$('icono').onclick=festejar;
+// El sábado dice «mañana»; el domingo, «hoy»; siempre según la hora argentina
+function saludo(){
+  const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  return hoy==='2026-12-26'?'Nos vemos mañana':hoy==='2026-12-27'?'Nos vemos hoy':'¡Gracias por venir!';
+}
 function mostrarListo(foco){
   const r=guardado.respuesta;
   $('form').hidden=true;$('listo').hidden=false;
-  $('listoTitulo').textContent=r.asiste?'Nos vemos el domingo':'Gracias por avisar';
-  $('listoTexto').textContent=r.asiste?(r.otros.length?`Ya los anotamos a los ${r.otros.length+1}.`:'Ya quedaste en la lista.'):'Si al final podés venir, cambiá tu respuesta acá.';
+  $('icono').setAttribute('class',r.asiste?'si':'no');
+  $('listoTitulo').textContent=r.asiste?saludo():'Gracias por avisar';
+  $('listoTexto').textContent=r.asiste?(r.otros.length?`Ya los anotamos a los ${r.otros.length+1}.`:'Ya quedaste en la lista.'):'Anotamos que no venís. Si al final podés, cambiá tu respuesta.';
   $('resumen').textContent='';dato('Nombre',r.nombre);
   if(r.asiste){dato('Con',r.otros.join(', '));dato('Llegada',r.llegada==='22:00'?'22:00 hs. o más tarde':r.llegada+' hs.');dato('Comida',textoComida(r))}
   dato('Mensaje',r.mensaje);
   $('agenda').hidden=!r.asiste;
-  if(foco){$('listo').focus({preventScroll:true});irA('escena')}
+  if(foco){$('listo').focus({preventScroll:true});irA('escena');festejar()}
 }
-$('cambiar').onclick=()=>{$('listo').hidden=true;$('form').hidden=false;$('volver').hidden=false;irA('form')};
+$('cambiar').onclick=()=>{$('pizza').classList.remove('brindis');$('listo').hidden=true;$('form').hidden=false;$('volver').hidden=false;irA('form')};
 $('volver').onclick=()=>{llenar();$('errorNombre').textContent='';mostrarListo(true)};
 
 $('form').addEventListener('submit',async e=>{

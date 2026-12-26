@@ -21,7 +21,7 @@ h2{font-size:2rem;line-height:1.15}
 .donde{margin:0}
 .enlace{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
 #escena{margin-top:1rem}
-#pizza{display:block;width:100%;height:auto}
+#pizza{overflow:visible;display:block;width:100%;height:auto}
 .vela{animation:entra .35s ease-out}
 @keyframes entra{from{opacity:0}}
 fieldset{border:0;padding:0;margin:0}
@@ -97,3 +97,29 @@ dd{margin:0;overflow-wrap:anywhere}
 @media (min-width:900px) and (hover:hover){
 .hoja-invitado .opciones label:hover input:not(:checked)+span,.hoja-invitado .secundario:hover{background:#e9e9e9}
 }
+/* cierre: tilde verde o cruz roja, junto al título */
+.cierre{display:flex;align-items:center;gap:1rem}
+.cierre h2{font-size:1.75rem}
+#icono{flex:none;width:64px;height:55px;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#icono path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.tilde{stroke:#1B8A4B}
+.cruz{stroke:var(--rojo)}
+.si .cruz,.no .tilde{display:none}
+.espuma circle{opacity:0}
+.corcho,.espuma circle{transform-box:fill-box;transform-origin:center}
+/* solo se mueve al confirmar o al tocar el ícono */
+.anima path{stroke-dasharray:1 2;animation:traza .45s .4s cubic-bezier(.6,0,.3,1) backwards}
+.anima .c1{animation-duration:.24s}
+.anima .c2{animation-duration:.24s;animation-delay:.66s}
+.anima.si{animation:salto .55s .78s cubic-bezier(.34,1.56,.64,1)}
+.anima.no{animation:niega .6s .92s ease-in-out}
+.brindis .corcho{animation:vuela 1.15s .85s cubic-bezier(.2,.7,.5,1) forwards}
+.brindis .der{--l:-1;animation-delay:1.03s}
+.brindis .espuma circle{animation:sube .9s .9s ease-out}
+.brindis .b1{animation-delay:.98s!important}.brindis .b2{animation-delay:1.07s!important}.brindis .b3{animation-delay:1.17s!important}.brindis .b4{animation-delay:1.27s!important}
+@keyframes traza{from{stroke-dashoffset:1;opacity:0}10%{opacity:1}}
+@keyframes salto{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-6deg)}100%{transform:scale(1)}}
+@keyframes niega{20%{transform:rotate(-9deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-4deg)}}
+@keyframes vuela{8%{transform:translateY(2px)}45%{transform:translate(calc(var(--l,1)*28px),-46px) rotate(calc(var(--l,1)*230deg));opacity:1}80%{opacity:1}100%{transform:translate(calc(var(--l,1)*62px),34px) rotate(calc(var(--l,1)*520deg));opacity:0}}
+@keyframes sube{0%{transform:translateY(6px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-30px) scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.anima,.anima *,.brindis *{animation:none!important}}
