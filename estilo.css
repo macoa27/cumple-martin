@@ -55,14 +55,6 @@ dd{margin:0;overflow-wrap:anywhere}
 :focus-visible,.opciones input:focus-visible+span{outline:2px solid #1F6FE0;outline-offset:3px}
 #listo{outline:0}
 #listo p{margin:.6rem 0 0}
-.lista>p{margin:0}
-.total{font-size:4.5rem;font-weight:500;line-height:1;color:var(--rojo);margin:1rem 0 0}
-.detalle{margin:.25rem 0 0}
-.lista h2{font-size:1.5rem;margin-top:1.75rem}
-.lista ul{list-style:none;margin:.5rem 0 0;padding:0}
-.lista li{padding:.8rem 0;border-top:1px solid var(--negro);overflow-wrap:anywhere}
-.lista li p{margin:.15rem 0 0}
-.lista li .enlace{display:flex}
 @media (prefers-reduced-motion:reduce){.vela,#resto{animation:none}}
 .chicas{margin-top:1.4rem}
 .chicas legend{font-size:inherit;letter-spacing:0;margin-bottom:.4rem}
@@ -75,7 +67,6 @@ dd{margin:0;overflow-wrap:anywhere}
 .principal:not(.secundario):hover,.opciones input:checked:hover+span{background:#a90d26}
 .enlace:hover{text-decoration-thickness:2px}
 }
-.hoja-lista .heroe,.hoja-lista main{max-width:44rem}
 /* computadora: evento a la izquierda, formulario a la derecha */
 @media (min-width:900px){
 .hoja-invitado{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:linear-gradient(90deg,var(--rojo) 12px,var(--negro) 12px 24px,#fff 24px)}
@@ -92,18 +83,10 @@ dd{margin:0;overflow-wrap:anywhere}
 .hoja-invitado .chicas legend{font-size:inherit}
 .hoja-invitado .opciones label span,.hoja-invitado .secundario{background:#fff}
 .hoja-invitado .opciones input:checked+span{background:var(--rojo)}
-.hoja-lista .heroe,.hoja-lista main{padding-left:2rem;padding-right:2rem}
 }
 @media (min-width:900px) and (hover:hover){
 .hoja-invitado .opciones label:hover input:not(:checked)+span,.hoja-invitado .secundario:hover{background:#e9e9e9}
 }
-.totales+.detalle{margin-top:1.1rem}
-.totales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1rem;margin:1.25rem 0 0;padding:0;border:0}
-.totales div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:3px solid var(--negro);padding-top:.5rem}
-.totales dt{color:inherit;line-height:1.2}
-.totales dd{font-size:3.5rem;font-weight:500;line-height:1}
-/* quienes vienen, en verde */
-.totales div:first-child{border-color:#1B8A4B}.totales div:first-child dd,.asisten,#si strong{color:#177A42}
 /* cierre: tilde verde o cruz roja, junto al título */
 .cierre{display:flex;align-items:center;gap:1rem}
 .cierre h2{font-size:1.75rem}
@@ -130,3 +113,44 @@ dd{margin:0;overflow-wrap:anywhere}
 @keyframes vuela{8%{transform:translateY(2px)}45%{transform:translate(calc(var(--l,1)*28px),-46px) rotate(calc(var(--l,1)*230deg));opacity:1}80%{opacity:1}100%{transform:translate(calc(var(--l,1)*62px),34px) rotate(calc(var(--l,1)*520deg));opacity:0}}
 @keyframes sube{0%{transform:translateY(6px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-30px) scale(1.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.anima,.anima *,.brindis *{animation:none!important}}
+/* lista privada de quien organiza */
+.hoja-lista main{padding-top:2rem}
+.hoja-lista h2{font-size:1.5rem;margin:0}
+.hoja-lista ul{list-style:none;margin:.5rem 0 0;padding:0}
+.hoja-lista .principal{margin-top:1rem}
+.gris{color:var(--gris)}
+.estado{margin:.25rem 0 0;color:var(--gris)}
+.estado .enlace{color:var(--negro);margin-left:.35rem}
+.numero{display:flex;align-items:baseline;gap:.75rem;margin:1rem 0 0;font-size:1.6rem;font-weight:500;color:#177A42}
+.numero strong{font-size:6rem;line-height:.9;font-weight:500}
+#detalle{margin:.6rem 0 0}
+.aviso{margin:1rem 0 0;padding:.75rem .9rem;border:1px solid #C98A00;border-radius:4px;background:#FFF6DC}
+#cuentas h2{margin-top:2rem}
+.datos{grid-template-columns:1fr auto;gap:0;margin:.6rem 0 0;padding:0;border:0}
+.datos dt{color:inherit;border-top:1px solid #d5d5d5;padding:.55rem 0}
+.datos dd{padding-left:1rem!important;border-top:1px solid #d5d5d5;padding:.55rem 0;font-weight:700;text-align:right}
+.datos .quien{padding-left:0!important;grid-column:1/-1;border:0;padding:0 0 .6rem;margin-top:-.35rem;font-weight:400;text-align:left}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.dos .principal{margin-top:.6rem;font-size:1.125rem}
+.invitados{margin-top:2.5rem}
+.invitados>h2,.invitados>div>h2{margin-top:2.25rem}
+.titulo{display:flex;justify-content:space-between;align-items:center}
+.invitados .titulo h2{margin:0}
+.asisten,#si .persona strong{color:#177A42}
+.invitados li{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;min-height:52px;padding:.5rem 0;border-top:1px solid #d5d5d5;overflow-wrap:anywhere}
+.persona strong{display:block;font-weight:700}
+.persona span{display:block;line-height:1.3}
+.marcas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.4rem;flex:0 1 auto;max-width:60%}
+.marca{padding:.1rem .55rem;border:1px solid var(--negro);border-radius:4px;font-size:1rem;line-height:1.5}
+.marca:not(.comida){white-space:nowrap}
+.persona{flex:1 1 45%}
+.marca.nueva{border-color:#177A42;color:#177A42}
+.marca.comida{border-color:var(--rojo);color:var(--rojo)}
+.marcas .enlace{color:var(--rojo);margin-left:.4rem}
+.invitados .carta{display:block;padding:.8rem 0}
+.carta p{margin:0 0 .15rem}
+@media (min-width:900px){
+.hoja-lista main{max-width:66rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5rem;padding:3.5rem 2.5rem;align-items:start}
+.hoja-lista .resumen{position:sticky;top:3.5rem}
+.invitados{margin-top:.5rem}
+}
