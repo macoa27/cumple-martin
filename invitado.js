@@ -64,7 +64,7 @@ $('icono').onclick=festejar;
 const fecha=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const saludo=()=>({'2026-12-26':'Nos vemos mañana','2026-12-27':'Nos vemos hoy'})[fecha()]||'¡Gracias por venir!';
 const cuando={'2026-12-26':'mañana','2026-12-27':'hoy'}[fecha()];
-if(cuando)$('plazo').textContent=`Tenés tiempo de confirmar hasta ${cuando}, domingo 27, a las 13 hs.`;
+if(cuando)$('plazo').textContent=`Tenés tiempo de confirmar hasta ${cuando}, domingo 27, a las 14 hs.`;
 function mostrarListo(foco){
   const r=guardado.respuesta;
   $('form').hidden=true;$('listo').hidden=false;
